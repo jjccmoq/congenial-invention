@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Tools Hub — 5×9</title>
+  <meta name="description" content="A one-page hub of 45 widely-used AI tools in a 5×9 grid." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.10);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --border:rgba(255,255,255,.14);
+      --focus:rgba(120,180,255,.55);
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(126,87,255,.28), transparent 55%),
+        radial-gradient(1000px 700px at 90% 10%, rgba(46,201,255,.18), transparent 50%),
+        radial-gradient(900px 600px at 40% 120%, rgba(255,176,72,.14), transparent 55%),
+        var(--bg);
+    }
+
+    header{padding:14px 18px 12px;max-width:1900px;margin:0 auto;}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+    .titleblock{min-width:260px;}
+    h1{margin:0;font-size:18px;letter-spacing:.2px;font-weight:850;}
+    .subtitle{margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.35;}
+    .hint{margin-top:6px;font-size:11px;color:rgba(255,255,255,.55);}
+
+    .search{
+      display:flex;align-items:center;gap:10px;
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:999px;
+      padding:10px 12px;
+      box-shadow:var(--shadow);
+      width:min(820px,100%);
+    }
+    .search input{
+      width:100%;border:0;outline:none;background:transparent;
+      color:var(--text);font-size:13px;
+    }
+    .search input::placeholder{color:rgba(255,255,255,.45);}
+
+    .layout{
+      max-width:1900px;margin:0 auto;padding:0 18px 18px;
+      display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start;
+    }
+    main{min-width:0;}
+    .grid{display:grid;gap:12px;grid-template-columns:repeat(5,minmax(0,1fr));}
+
+    aside.ad{position:sticky;top:14px;align-self:start;}
+    .ad-slot{
+      width:100%;height:650px;border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:linear-gradient(180deg,var(--panel),rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+    }
+
+    @media (max-width:1500px){
+      .layout{grid-template-columns:1fr 300px;}
+      .grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+    }
+    @media (max-width:1100px){
+      .layout{grid-template-columns:1fr;}
+      aside.ad{position:static;}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+      .ad-slot{height:280px;}
+    }
+
+    a.card{
+      display:flex;flex-direction:column;gap:10px;padding:14px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      background:linear-gradient(180deg,var(--panel),rgba(255,255,255,.03));
+      box-shadow:var(--shadow);
+      text-decoration:none;color:inherit;position:relative;
+      transition:transform .12s ease,border-color .12s ease,background .12s ease;
+      min-height:190px;
+    }
+    a.card:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,255,255,.26);
+      background:linear-gradient(180deg,var(--panel2),rgba(255,255,255,.04));
+    }
+    a.card:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 3px rgba(120,180,255,.35),var(--shadow);
+      border-color:var(--focus);
+    }
+
+    .badge{
+      position:absolute;top:12px;right:12px;font-size:11px;
+      color:rgba(255,255,255,.78);
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      padding:6px 9px;border-radius:999px;
+      backdrop-filter:blur(10px);
+    }
+
+    .head{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;}
+    .icon{
+      width:44px;height:44px;border-radius:14px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;position:relative;flex:0 0 auto;
+    }
+    .icon .fallback{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:14px;letter-spacing:.2px;color:rgba(255,255,255,.85);
+      user-select:none;
+    }
+    .icon img{width:28px;height:28px;object-fit:contain;display:block;position:relative;}
+    .name{margin:0;font-size:14px;font-weight:850;line-height:1.2;}
+    .meta{margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    .pill{
+      font-size:11px;color:rgba(255,255,255,.70);
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      padding:4px 8px;border-radius:999px;
+    }
+    .desc{margin:0;color:rgba(255,255,255,.74);font-size:12px;line-height:1.42;white-space:normal;}
+    .bullets{margin:0;padding-left:16px;color:rgba(255,255,255,.72);font-size:12px;line-height:1.38;}
+    .bullets li{margin:2px 0;}
+    .hidden{display:none !important;}
+    .noscript{
+      margin:10px 18px 0;max-width:1900px;margin-left:auto;margin-right:auto;
+      border-radius:var(--radius);
+      border:1px dashed rgba(255,255,255,.25);
+      background:rgba(255,255,255,.05);
+      padding:12px 14px;color:rgba(255,255,255,.75);
+      font-size:12px;line-height:1.4;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="titleblock">
+        <h1>AI Tools Hub</h1>
+        <p class="subtitle"><span id="shown">45</span> shown • <span id="total">45</span> total • 5×9 layout</p>
+        <div class="hint">Type to filter by name, category, or keywords (e.g., <em>chat</em>, <em>video</em>, <em>coding</em>).</div>
+      </div>
+      <div class="search" role="search" aria-label="Search AI tools">
+        <span aria-hidden="true">🔎</span>
+        <input id="q" type="search" placeholder="Try: chat, image, video, voice, coding…" autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript">
+      JavaScript is disabled. Cards will still show, but search filtering will not work.
+    </div>
+  </noscript>
+
+  <div class="layout">
+    <main>
+      <section id="grid" class="grid" aria-label="AI tools grid">
+        <a class="card" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+           data-search="ChatGPT Chatbot General-purpose assistant for writing, reasoning, coding, and multimodal tasks. Strong all-rounder Great for drafts + analysis" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://chatgpt.com/" alt="ChatGPT logo">
+            </div>
+            <div>
+              <p class="name">ChatGPT</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">General-purpose assistant for writing, reasoning, coding, and multimodal tasks.</p>
+          <ul class="bullets">
+            <li>Strong all-rounder</li>
+            <li>Great for drafts + analysis</li>
+          </ul>
+        </a>
+        <a class="card" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Gemini Chatbot Google’s assistant for Q&amp;A, summarization, drafting, and Google ecosystem workflows. Good for Google users Fast answers &amp; summaries" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="G">
+              <span class="fallback" aria-hidden="true">G</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://gemini.google.com/" alt="Gemini logo">
+            </div>
+            <div>
+              <p class="name">Gemini</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Google’s assistant for Q&amp;A, summarization, drafting, and Google ecosystem workflows.</p>
+          <ul class="bullets">
+            <li>Good for Google users</li>
+            <li>Fast answers &amp; summaries</li>
+          </ul>
+        </a>
+        <a class="card" href="https://claude.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Claude Chatbot Well-known for strong writing quality and structured long-document handling. Great for long context Careful writing tone" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://claude.com/" alt="Claude logo">
+            </div>
+            <div>
+              <p class="name">Claude</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Well-known for strong writing quality and structured long-document handling.</p>
+          <ul class="bullets">
+            <li>Great for long context</li>
+            <li>Careful writing tone</li>
+          </ul>
+        </a>
+        <a class="card" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Microsoft Copilot Chatbot Microsoft’s assistant for web queries and productivity-oriented workflows. Good for Microsoft users Daily work helper" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="M">
+              <span class="fallback" aria-hidden="true">M</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://copilot.microsoft.com/" alt="Microsoft Copilot logo">
+            </div>
+            <div>
+              <p class="name">Microsoft Copilot</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Microsoft’s assistant for web queries and productivity-oriented workflows.</p>
+          <ul class="bullets">
+            <li>Good for Microsoft users</li>
+            <li>Daily work helper</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Perplexity Research Search-first AI for researching topics and exploring directions quickly. Research workflows Fast discovery" data-category="Research">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="P">
+              <span class="fallback" aria-hidden="true">P</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.perplexity.ai/" alt="Perplexity logo">
+            </div>
+            <div>
+              <p class="name">Perplexity</p>
+              <div class="meta"><span class="pill">Research</span></div>
+            </div>
+          </div>
+          <p class="desc">Search-first AI for researching topics and exploring directions quickly.</p>
+          <ul class="bullets">
+            <li>Research workflows</li>
+            <li>Fast discovery</li>
+          </ul>
+        </a>
+        <a class="card" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer"
+           data-search="DeepSeek Chat Chatbot Chat-based assistant widely used for general Q&amp;A and reasoning-style prompts. Structured Q&amp;A Good for analysis prompts" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="D">
+              <span class="fallback" aria-hidden="true">D</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://chat.deepseek.com/" alt="DeepSeek Chat logo">
+            </div>
+            <div>
+              <p class="name">DeepSeek Chat</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Chat-based assistant widely used for general Q&amp;A and reasoning-style prompts.</p>
+          <ul class="bullets">
+            <li>Structured Q&amp;A</li>
+            <li>Good for analysis prompts</li>
+          </ul>
+        </a>
+        <a class="card" href="https://grok.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Grok Chatbot Conversational assistant for Q&amp;A, brainstorming, and iterative exploration. Quick back-and-forth Idea generation" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="G">
+              <span class="fallback" aria-hidden="true">G</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://grok.com/" alt="Grok logo">
+            </div>
+            <div>
+              <p class="name">Grok</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Conversational assistant for Q&amp;A, brainstorming, and iterative exploration.</p>
+          <ul class="bullets">
+            <li>Quick back-and-forth</li>
+            <li>Idea generation</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Meta AI Chatbot Meta’s assistant for everyday chat and creative prompting. Everyday chat Creative prompts" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="M">
+              <span class="fallback" aria-hidden="true">M</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.meta.ai/" alt="Meta AI logo">
+            </div>
+            <div>
+              <p class="name">Meta AI</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Meta’s assistant for everyday chat and creative prompting.</p>
+          <ul class="bullets">
+            <li>Everyday chat</li>
+            <li>Creative prompts</li>
+          </ul>
+        </a>
+        <a class="card" href="https://chat.mistral.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Mistral Le Chat Chatbot Fast chat interface for general assistance and iterative prompting. Fast iterations Simple workflow" data-category="Chatbot">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="M">
+              <span class="fallback" aria-hidden="true">M</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://chat.mistral.ai/" alt="Mistral Le Chat logo">
+            </div>
+            <div>
+              <p class="name">Mistral Le Chat</p>
+              <div class="meta"><span class="pill">Chatbot</span></div>
+            </div>
+          </div>
+          <p class="desc">Fast chat interface for general assistance and iterative prompting.</p>
+          <ul class="bullets">
+            <li>Fast iterations</li>
+            <li>Simple workflow</li>
+          </ul>
+        </a>
+        <a class="card" href="https://poe.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Poe Hub A hub to access and compare multiple AI bots/models in one place. Model switching Quick comparisons" data-category="Hub">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="P">
+              <span class="fallback" aria-hidden="true">P</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://poe.com/" alt="Poe logo">
+            </div>
+            <div>
+              <p class="name">Poe</p>
+              <div class="meta"><span class="pill">Hub</span></div>
+            </div>
+          </div>
+          <p class="desc">A hub to access and compare multiple AI bots/models in one place.</p>
+          <ul class="bullets">
+            <li>Model switching</li>
+            <li>Quick comparisons</li>
+          </ul>
+        </a>
+        <a class="card" href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer"
+           data-search="NotebookLM Research Document-focused assistant for summaries and Q&amp;A grounded in your sources. Source-based Q&amp;A Great for notes" data-category="Research">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="N">
+              <span class="fallback" aria-hidden="true">N</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://notebooklm.google.com/" alt="NotebookLM logo">
+            </div>
+            <div>
+              <p class="name">NotebookLM</p>
+              <div class="meta"><span class="pill">Research</span></div>
+            </div>
+          </div>
+          <p class="desc">Document-focused assistant for summaries and Q&amp;A grounded in your sources.</p>
+          <ul class="bullets">
+            <li>Source-based Q&amp;A</li>
+            <li>Great for notes</li>
+          </ul>
+        </a>
+        <a class="card" href="https://elicit.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Elicit Research Research assistant for finding and synthesizing academic papers. Literature review Paper synthesis" data-category="Research">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="E">
+              <span class="fallback" aria-hidden="true">E</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://elicit.com/" alt="Elicit logo">
+            </div>
+            <div>
+              <p class="name">Elicit</p>
+              <div class="meta"><span class="pill">Research</span></div>
+            </div>
+          </div>
+          <p class="desc">Research assistant for finding and synthesizing academic papers.</p>
+          <ul class="bullets">
+            <li>Literature review</li>
+            <li>Paper synthesis</li>
+          </ul>
+        </a>
+        <a class="card" href="https://consensus.app/" target="_blank" rel="noopener noreferrer"
+           data-search="Consensus Research Find evidence in research papers and summarize key takeaways. Evidence-first Paper summaries" data-category="Research">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://consensus.app/" alt="Consensus logo">
+            </div>
+            <div>
+              <p class="name">Consensus</p>
+              <div class="meta"><span class="pill">Research</span></div>
+            </div>
+          </div>
+          <p class="desc">Find evidence in research papers and summarize key takeaways.</p>
+          <ul class="bullets">
+            <li>Evidence-first</li>
+            <li>Paper summaries</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.midjourney.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Midjourney Image High-quality image generation known for strong aesthetics and stylized visuals. Excellent style Marketing &amp; concept art" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="M">
+              <span class="fallback" aria-hidden="true">M</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.midjourney.com/" alt="Midjourney logo">
+            </div>
+            <div>
+              <p class="name">Midjourney</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">High-quality image generation known for strong aesthetics and stylized visuals.</p>
+          <ul class="bullets">
+            <li>Excellent style</li>
+            <li>Marketing &amp; concept art</li>
+          </ul>
+        </a>
+        <a class="card" href="https://openai.com/index/dall-e-3/" target="_blank" rel="noopener noreferrer"
+           data-search="DALL·E Image Image generation with strong prompt understanding for illustrations and concepts. Good prompt fidelity Concept visuals" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="D">
+              <span class="fallback" aria-hidden="true">D</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://openai.com/index/dall-e-3/" alt="DALL·E logo">
+            </div>
+            <div>
+              <p class="name">DALL·E</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">Image generation with strong prompt understanding for illustrations and concepts.</p>
+          <ul class="bullets">
+            <li>Good prompt fidelity</li>
+            <li>Concept visuals</li>
+          </ul>
+        </a>
+        <a class="card" href="https://beta.dreamstudio.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="DreamStudio (Stable Diffusion) Image Stable Diffusion-based UI for variations and creative exploration. Flexible experimentation Many variations" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="D">
+              <span class="fallback" aria-hidden="true">D</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://beta.dreamstudio.ai/" alt="DreamStudio (Stable Diffusion) logo">
+            </div>
+            <div>
+              <p class="name">DreamStudio (Stable Diffusion)</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">Stable Diffusion-based UI for variations and creative exploration.</p>
+          <ul class="bullets">
+            <li>Flexible experimentation</li>
+            <li>Many variations</li>
+          </ul>
+        </a>
+        <a class="card" href="https://firefly.adobe.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Adobe Firefly Image Generative AI for creating/editing visuals in Adobe-centric workflows. Designer friendly Rapid iterations" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="A">
+              <span class="fallback" aria-hidden="true">A</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://firefly.adobe.com/" alt="Adobe Firefly logo">
+            </div>
+            <div>
+              <p class="name">Adobe Firefly</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">Generative AI for creating/editing visuals in Adobe-centric workflows.</p>
+          <ul class="bullets">
+            <li>Designer friendly</li>
+            <li>Rapid iterations</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Canva Design Templates + AI to build marketing visuals, social posts, and slides quickly. Very popular Fast brand assets" data-category="Design">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.canva.com/" alt="Canva logo">
+            </div>
+            <div>
+              <p class="name">Canva</p>
+              <div class="meta"><span class="pill">Design</span></div>
+            </div>
+          </div>
+          <p class="desc">Templates + AI to build marketing visuals, social posts, and slides quickly.</p>
+          <ul class="bullets">
+            <li>Very popular</li>
+            <li>Fast brand assets</li>
+          </ul>
+        </a>
+        <a class="card" href="https://leonardo.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Leonardo AI Image Creator-oriented image generation for asset pipelines and consistent styles. Assets &amp; consistency Creator tooling" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="L">
+              <span class="fallback" aria-hidden="true">L</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://leonardo.ai/" alt="Leonardo AI logo">
+            </div>
+            <div>
+              <p class="name">Leonardo AI</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">Creator-oriented image generation for asset pipelines and consistent styles.</p>
+          <ul class="bullets">
+            <li>Assets &amp; consistency</li>
+            <li>Creator tooling</li>
+          </ul>
+        </a>
+        <a class="card" href="https://ideogram.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Ideogram Image Text-forward image generation often used for posters, labels, and branding drafts. Text in images Poster-style visuals" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="I">
+              <span class="fallback" aria-hidden="true">I</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://ideogram.ai/" alt="Ideogram logo">
+            </div>
+            <div>
+              <p class="name">Ideogram</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">Text-forward image generation often used for posters, labels, and branding drafts.</p>
+          <ul class="bullets">
+            <li>Text in images</li>
+            <li>Poster-style visuals</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.krea.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Krea Image Fast iteration toolset for exploring styles and visual directions. Quick exploration Rapid iteration" data-category="Image">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="K">
+              <span class="fallback" aria-hidden="true">K</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.krea.ai/" alt="Krea logo">
+            </div>
+            <div>
+              <p class="name">Krea</p>
+              <div class="meta"><span class="pill">Image</span></div>
+            </div>
+          </div>
+          <p class="desc">Fast iteration toolset for exploring styles and visual directions.</p>
+          <ul class="bullets">
+            <li>Quick exploration</li>
+            <li>Rapid iteration</li>
+          </ul>
+        </a>
+        <a class="card" href="https://runwayml.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Runway Video AI video generation and editing suite used widely in creator workflows. Creator tooling Short-form concepts" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="R">
+              <span class="fallback" aria-hidden="true">R</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://runwayml.com/" alt="Runway logo">
+            </div>
+            <div>
+              <p class="name">Runway</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">AI video generation and editing suite used widely in creator workflows.</p>
+          <ul class="bullets">
+            <li>Creator tooling</li>
+            <li>Short-form concepts</li>
+          </ul>
+        </a>
+        <a class="card" href="https://pika.art/" target="_blank" rel="noopener noreferrer"
+           data-search="Pika Video Quick, stylized video generation for social-ready clips. Fast clips Stylized output" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="P">
+              <span class="fallback" aria-hidden="true">P</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://pika.art/" alt="Pika logo">
+            </div>
+            <div>
+              <p class="name">Pika</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">Quick, stylized video generation for social-ready clips.</p>
+          <ul class="bullets">
+            <li>Fast clips</li>
+            <li>Stylized output</li>
+          </ul>
+        </a>
+        <a class="card" href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener noreferrer"
+           data-search="Luma Dream Machine Video Text/image-to-video generation with a cinematic motion focus. Cinematic feel Storyboards &amp; concepts" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="L">
+              <span class="fallback" aria-hidden="true">L</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://lumalabs.ai/dream-machine" alt="Luma Dream Machine logo">
+            </div>
+            <div>
+              <p class="name">Luma Dream Machine</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">Text/image-to-video generation with a cinematic motion focus.</p>
+          <ul class="bullets">
+            <li>Cinematic feel</li>
+            <li>Storyboards &amp; concepts</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.heygen.com/" target="_blank" rel="noopener noreferrer"
+           data-search="HeyGen Video Avatar-based videos for explainers, marketing, and localization workflows. Avatar videos Explainers &amp; marketing" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="H">
+              <span class="fallback" aria-hidden="true">H</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.heygen.com/" alt="HeyGen logo">
+            </div>
+            <div>
+              <p class="name">HeyGen</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">Avatar-based videos for explainers, marketing, and localization workflows.</p>
+          <ul class="bullets">
+            <li>Avatar videos</li>
+            <li>Explainers &amp; marketing</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.synthesia.io/" target="_blank" rel="noopener noreferrer"
+           data-search="Synthesia Video Enterprise-friendly avatar videos for training and internal communications. HR/training Business workflows" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="S">
+              <span class="fallback" aria-hidden="true">S</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.synthesia.io/" alt="Synthesia logo">
+            </div>
+            <div>
+              <p class="name">Synthesia</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">Enterprise-friendly avatar videos for training and internal communications.</p>
+          <ul class="bullets">
+            <li>HR/training</li>
+            <li>Business workflows</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer"
+           data-search="CapCut Video Widely used editor with AI captions/effects for fast short-form production. Short-form staple Fast edits + effects" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.capcut.com/" alt="CapCut logo">
+            </div>
+            <div>
+              <p class="name">CapCut</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">Widely used editor with AI captions/effects for fast short-form production.</p>
+          <ul class="bullets">
+            <li>Short-form staple</li>
+            <li>Fast edits + effects</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.veed.io/" target="_blank" rel="noopener noreferrer"
+           data-search="VEED Video Browser-based video editing with AI helpers for captions and quick workflows. Web-first editing Caption workflows" data-category="Video">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="V">
+              <span class="fallback" aria-hidden="true">V</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.veed.io/" alt="VEED logo">
+            </div>
+            <div>
+              <p class="name">VEED</p>
+              <div class="meta"><span class="pill">Video</span></div>
+            </div>
+          </div>
+          <p class="desc">Browser-based video editing with AI helpers for captions and quick workflows.</p>
+          <ul class="bullets">
+            <li>Web-first editing</li>
+            <li>Caption workflows</li>
+          </ul>
+        </a>
+        <a class="card" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer"
+           data-search="ElevenLabs Voice Voice generation for narration, dubbing, and natural-sounding voiceovers. Narration Localization/dubbing" data-category="Voice">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="E">
+              <span class="fallback" aria-hidden="true">E</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://elevenlabs.io/" alt="ElevenLabs logo">
+            </div>
+            <div>
+              <p class="name">ElevenLabs</p>
+              <div class="meta"><span class="pill">Voice</span></div>
+            </div>
+          </div>
+          <p class="desc">Voice generation for narration, dubbing, and natural-sounding voiceovers.</p>
+          <ul class="bullets">
+            <li>Narration</li>
+            <li>Localization/dubbing</li>
+          </ul>
+        </a>
+        <a class="card" href="https://suno.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Suno Music Music generation for quick demos and creative exploration. Fast idea → music Good for prototyping" data-category="Music">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="S">
+              <span class="fallback" aria-hidden="true">S</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://suno.com/" alt="Suno logo">
+            </div>
+            <div>
+              <p class="name">Suno</p>
+              <div class="meta"><span class="pill">Music</span></div>
+            </div>
+          </div>
+          <p class="desc">Music generation for quick demos and creative exploration.</p>
+          <ul class="bullets">
+            <li>Fast idea → music</li>
+            <li>Good for prototyping</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.udio.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Udio Music Generate and iterate on music tracks quickly across styles. Style exploration Rapid drafts" data-category="Music">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="U">
+              <span class="fallback" aria-hidden="true">U</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.udio.com/" alt="Udio logo">
+            </div>
+            <div>
+              <p class="name">Udio</p>
+              <div class="meta"><span class="pill">Music</span></div>
+            </div>
+          </div>
+          <p class="desc">Generate and iterate on music tracks quickly across styles.</p>
+          <ul class="bullets">
+            <li>Style exploration</li>
+            <li>Rapid drafts</li>
+          </ul>
+        </a>
+        <a class="card" href="https://podcast.adobe.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Adobe Podcast Audio Audio enhancement for clearer speech and cleaner recordings. Speech cleanup Podcast-style clarity" data-category="Audio">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="A">
+              <span class="fallback" aria-hidden="true">A</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://podcast.adobe.com/" alt="Adobe Podcast logo">
+            </div>
+            <div>
+              <p class="name">Adobe Podcast</p>
+              <div class="meta"><span class="pill">Audio</span></div>
+            </div>
+          </div>
+          <p class="desc">Audio enhancement for clearer speech and cleaner recordings.</p>
+          <ul class="bullets">
+            <li>Speech cleanup</li>
+            <li>Podcast-style clarity</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.descript.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Descript Video/Audio Edit video/audio like a document—great for interviews and repurposing content. Text-based editing Creator/team workflows" data-category="Video/Audio">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="D">
+              <span class="fallback" aria-hidden="true">D</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.descript.com/" alt="Descript logo">
+            </div>
+            <div>
+              <p class="name">Descript</p>
+              <div class="meta"><span class="pill">Video/Audio</span></div>
+            </div>
+          </div>
+          <p class="desc">Edit video/audio like a document—great for interviews and repurposing content.</p>
+          <ul class="bullets">
+            <li>Text-based editing</li>
+            <li>Creator/team workflows</li>
+          </ul>
+        </a>
+        <a class="card" href="https://github.com/features/copilot" target="_blank" rel="noopener noreferrer"
+           data-search="GitHub Copilot Coding AI coding assistant inside IDEs for autocomplete, explanations, and faster iteration. Autocomplete + chat Speeds daily dev work" data-category="Coding">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="G">
+              <span class="fallback" aria-hidden="true">G</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://github.com/features/copilot" alt="GitHub Copilot logo">
+            </div>
+            <div>
+              <p class="name">GitHub Copilot</p>
+              <div class="meta"><span class="pill">Coding</span></div>
+            </div>
+          </div>
+          <p class="desc">AI coding assistant inside IDEs for autocomplete, explanations, and faster iteration.</p>
+          <ul class="bullets">
+            <li>Autocomplete + chat</li>
+            <li>Speeds daily dev work</li>
+          </ul>
+        </a>
+        <a class="card" href="https://cursor.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Cursor Coding AI-first code editor for refactors, explanations, and fast coding workflows. Refactor assistance Fast iteration" data-category="Coding">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://cursor.com/" alt="Cursor logo">
+            </div>
+            <div>
+              <p class="name">Cursor</p>
+              <div class="meta"><span class="pill">Coding</span></div>
+            </div>
+          </div>
+          <p class="desc">AI-first code editor for refactors, explanations, and fast coding workflows.</p>
+          <ul class="bullets">
+            <li>Refactor assistance</li>
+            <li>Fast iteration</li>
+          </ul>
+        </a>
+        <a class="card" href="https://replit.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Replit Coding Browser-based coding environment for fast prototyping and running apps quickly. Fast prototyping Quick demos" data-category="Coding">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="R">
+              <span class="fallback" aria-hidden="true">R</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://replit.com/" alt="Replit logo">
+            </div>
+            <div>
+              <p class="name">Replit</p>
+              <div class="meta"><span class="pill">Coding</span></div>
+            </div>
+          </div>
+          <p class="desc">Browser-based coding environment for fast prototyping and running apps quickly.</p>
+          <ul class="bullets">
+            <li>Fast prototyping</li>
+            <li>Quick demos</li>
+          </ul>
+        </a>
+        <a class="card" href="https://codeium.com/" target="_blank" rel="noopener noreferrer"
+           data-search="Codeium Coding Coding assistant for suggestions and productivity boosts across IDE workflows. Code suggestions Developer productivity" data-category="Coding">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="C">
+              <span class="fallback" aria-hidden="true">C</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://codeium.com/" alt="Codeium logo">
+            </div>
+            <div>
+              <p class="name">Codeium</p>
+              <div class="meta"><span class="pill">Coding</span></div>
+            </div>
+          </div>
+          <p class="desc">Coding assistant for suggestions and productivity boosts across IDE workflows.</p>
+          <ul class="bullets">
+            <li>Code suggestions</li>
+            <li>Developer productivity</li>
+          </ul>
+        </a>
+        <a class="card" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer"
+           data-search="Hugging Face Models Major platform to explore models, datasets, and demos for ML experimentation. Model discovery Hands-on demos" data-category="Models">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="H">
+              <span class="fallback" aria-hidden="true">H</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://huggingface.co/" alt="Hugging Face logo">
+            </div>
+            <div>
+              <p class="name">Hugging Face</p>
+              <div class="meta"><span class="pill">Models</span></div>
+            </div>
+          </div>
+          <p class="desc">Major platform to explore models, datasets, and demos for ML experimentation.</p>
+          <ul class="bullets">
+            <li>Model discovery</li>
+            <li>Hands-on demos</li>
+          </ul>
+        </a>
+        <a class="card" href="https://www.notion.com/product/ai" target="_blank" rel="noopener noreferrer"
+           data-search="Notion AI Productivity AI inside Notion for drafting, summarizing, and organizing docs and notes. Docs &amp; wikis Summaries &amp; structure" data-category="Productivity">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="N">
+              <span class="fallback" aria-hidden="true">N</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.notion.com/product/ai" alt="Notion AI logo">
+            </div>
+            <div>
+              <p class="name">Notion AI</p>
+              <div class="meta"><span class="pill">Productivity</span></div>
+            </div>
+          </div>
+          <p class="desc">AI inside Notion for drafting, summarizing, and organizing docs and notes.</p>
+          <ul class="bullets">
+            <li>Docs &amp; wikis</li>
+            <li>Summaries &amp; structure</li>
+          </ul>
+        </a>
+        <a class="card" href="https://zapier.com/ai" target="_blank" rel="noopener noreferrer"
+           data-search="Zapier AI Automation AI-assisted automation to connect apps and build productivity workflows faster. App automation Workflow building" data-category="Automation">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="Z">
+              <span class="fallback" aria-hidden="true">Z</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://zapier.com/ai" alt="Zapier AI logo">
+            </div>
+            <div>
+              <p class="name">Zapier AI</p>
+              <div class="meta"><span class="pill">Automation</span></div>
+            </div>
+          </div>
+          <p class="desc">AI-assisted automation to connect apps and build productivity workflows faster.</p>
+          <ul class="bullets">
+            <li>App automation</li>
+            <li>Workflow building</li>
+          </ul>
+        </a>
+      
+        <a class="card" href="https://molt.bot/" target="_blank" rel="noopener noreferrer"
+           data-search="Moltbot Agent Open-source personal AI assistant for proactive tasks, reminders, and background automations. Local-first context and skills Cron jobs reminders background tasks" data-category="Agent">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="M">
+              <span class="fallback" aria-hidden="true">M</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://molt.bot/" alt="Moltbot logo">
+            </div>
+            <div>
+              <p class="name">Moltbot</p>
+              <div class="meta"><span class="pill">Agent</span></div>
+            </div>
+          </div>
+          <p class="desc">Open-source personal AI assistant for proactive tasks, reminders, and background automations.</p>
+          <ul class="bullets">
+            <li>Proactive schedules & tasks</li>
+            <li>Assistant that lives in your workflow</li>
+          </ul>
+        </a>
+
+        <a class="card" href="https://www.minimax.io/" target="_blank" rel="noopener noreferrer"
+           data-search="MiniMax Models Multimodal model provider building AI-native products (agent, video, audio). Multimodal models developer platform API" data-category="Models">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="M">
+              <span class="fallback" aria-hidden="true">M</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.minimax.io/" alt="MiniMax logo">
+            </div>
+            <div>
+              <p class="name">MiniMax</p>
+              <div class="meta"><span class="pill">Models</span></div>
+            </div>
+          </div>
+          <p class="desc">Multimodal model provider with AI-native products and developer APIs.</p>
+          <ul class="bullets">
+            <li>Multimodal models</li>
+            <li>Developer platform</li>
+          </ul>
+        </a>
+
+        <a class="card" href="https://gamma.app/" target="_blank" rel="noopener noreferrer"
+           data-search="Gamma Presentation AI presentation maker and website builder. Turn text into polished decks fast Pitch deck export PowerPoint Google Slides" data-category="Presentation">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="G">
+              <span class="fallback" aria-hidden="true">G</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://gamma.app/" alt="Gamma logo">
+            </div>
+            <div>
+              <p class="name">Gamma</p>
+              <div class="meta"><span class="pill">Presentation</span></div>
+            </div>
+          </div>
+          <p class="desc">AI-powered tool to generate stunning presentations (and even simple websites) quickly.</p>
+          <ul class="bullets">
+            <li>Fast pitch deck drafts</li>
+            <li>Share/export options</li>
+          </ul>
+        </a>
+
+        <a class="card" href="https://www.beautiful.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Beautiful.ai Presentation AI presentation maker for polished slide decks in minutes Smart slides design automation sales marketing" data-category="Presentation">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="B">
+              <span class="fallback" aria-hidden="true">B</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.beautiful.ai/" alt="Beautiful.ai logo">
+            </div>
+            <div>
+              <p class="name">Beautiful.ai</p>
+              <div class="meta"><span class="pill">Presentation</span></div>
+            </div>
+          </div>
+          <p class="desc">AI presentation maker built for speed and polish—great for sales & marketing decks.</p>
+          <ul class="bullets">
+            <li>Auto-layout “smart slides”</li>
+            <li>Client-ready output fast</li>
+          </ul>
+        </a>
+
+        <a class="card" href="https://www.presentations.ai/" target="_blank" rel="noopener noreferrer"
+           data-search="Presentations.ai Presentation AI slide creator Generate stunning PowerPoints in minutes text to deck no design skills" data-category="Presentation">
+          <span class="badge">Open ↗</span>
+          <div class="head">
+            <div class="icon" data-letter="P">
+              <span class="fallback" aria-hidden="true">P</span>
+              <img loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain_url=https://www.presentations.ai/" alt="Presentations.ai logo">
+            </div>
+            <div>
+              <p class="name">Presentations.ai</p>
+              <div class="meta"><span class="pill">Presentation</span></div>
+            </div>
+          </div>
+          <p class="desc">Generate slide decks from a prompt—focused on fast, clean PowerPoint-style output.</p>
+          <ul class="bullets">
+            <li>Prompt → deck quickly</li>
+            <li>Good for business slides</li>
+          </ul>
+        </a>
+
+      </section>
+    </main>
+
+    <!-- Empty reserved ad space -->
+    <aside class="ad" aria-label="Ad space">
+      <div class="ad-slot"></div>
+    </aside>
+  </div>
+
+  <script>
+    (function(){
+      const q = document.getElementById("q");
+      const cards = Array.from(document.querySelectorAll(".card"));
+      const shownEl = document.getElementById("shown");
+      const totalEl = document.getElementById("total");
+
+      if (totalEl) totalEl.textContent = String(cards.length);
+      if (shownEl) shownEl.textContent = String(cards.length);
+
+      // Hide broken favicon images so the letter fallback shows cleanly.
+      document.querySelectorAll(".icon img").forEach(img => {
+        img.addEventListener("error", () => { img.style.display = "none"; });
+      });
+
+      function norm(s){ return (s || "").toLowerCase().trim(); }
+
+      q.addEventListener("input", () => {
+        const term = norm(q.value);
+        let visible = 0;
+
+        for (const c of cards) {
+          const hay = norm(c.getAttribute("data-search"));
+          const show = !term || hay.includes(term);
+          c.classList.toggle("hidden", !show);
+          if (show) visible++;
+        }
+
+        if (shownEl) shownEl.textContent = String(visible);
+      });
+    })();
+  </script>
+</body>
+</html>
